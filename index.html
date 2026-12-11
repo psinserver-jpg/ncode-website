@@ -13,6 +13,11 @@ body{margin:0;background:#1C1C1C}
 html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
 .panel{min-height:min(100vh,1100px);box-sizing:border-box;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
 @media (max-width:760px),(max-height:640px){html{scroll-snap-type:y proximity}.panel{scroll-snap-stop:normal}}
+@supports (height:100svh){.panel{min-height:min(100svh,1100px)}}
+@media (hover:none) and (pointer:coarse){html{scroll-snap-type:y proximity}.panel{scroll-snap-stop:normal}}
+@media (max-width:1100px){.hero-mark{flex-basis:300px!important}}
+@media (max-width:760px){.shotbox{height:auto!important;min-height:0!important;aspect-ratio:1/1}.shotbox img{width:100%!important;height:100%!important}.hero-mark{justify-content:center!important}.hero-mark img{max-height:32vh!important}}
+@media (max-width:600px){.wrap{padding-left:20px!important;padding-right:20px!important}.menu{gap:6px 20px!important;font-size:14px!important}.gh-btn{font-size:14px!important;padding:12px 16px!important}}
 a{color:inherit}
 a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .nav-link{text-decoration:none;padding:10px 4px;border-bottom:2px solid transparent;transition:border-color .2s}
@@ -48,13 +53,13 @@ a:hover>.chev{transform:translateX(5px)}
 <div style="background: #FFFFFF; color: #1C1C1C; font-family: 'Gothic A1', sans-serif; font-size: 17px; line-height: 1.75; word-break: keep-all">
 
 <section class="panel" style="background: #1C1C1C; color: #FFFFFF; overflow: hidden">
-<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; flex: 1; padding: 0 40px; display: flex; flex-direction: column">
+<div class="wrap" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; flex: 1; padding: 0 40px; display: flex; flex-direction: column">
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
 <img src="assets/logo.png" alt="" style="width: 42px; height: 30px">
 <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em">Ncode</span>
 </a>
-<nav aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 700">
+<nav class="menu" aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 700">
 <a class="nav-link" href="#about">소개</a>
 <a class="nav-link" href="#projects">프로젝트</a>
 <a class="nav-link" href="#members">멤버</a>
@@ -72,7 +77,7 @@ a:hover>.chev{transform:translateX(5px)}
 <a href="#contact" style="font-weight: 700; text-underline-offset: 6px; text-decoration-thickness: 1.5px">연락하기</a>
 </div>
 </div>
-<div style="flex: 1 1 420px; display: flex; justify-content: flex-end; min-width: 0">
+<div class="hero-mark" style="flex: 1 1 420px; display: flex; justify-content: flex-end; min-width: 0">
 <img class="mark" src="assets/logo.png" alt="Ncode 로고" style="width: 100%; max-width: 600px; max-height: min(46vh, 430px); height: auto; aspect-ratio: 1120 / 800; object-fit: contain">
 </div>
 </div>
@@ -83,7 +88,7 @@ a:hover>.chev{transform:translateX(5px)}
 </section>
 
 <section id="about" class="panel" style="background: #FFFFFF; justify-content: center">
-<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 48px 80px">
+<div class="wrap" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 96px 40px; display: flex; flex-wrap: wrap; gap: 48px 80px">
 <h2 class="rv" style="flex: 1 1 320px; margin: 0; font-size: clamp(48px, 6vw, 88px); font-weight: 900; line-height: 1; letter-spacing: -0.04em">Ncode는</h2>
 <div class="rv" style="flex: 999 1 520px; min-width: 0">
 <p style="margin: 0; max-width: 22em; font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; line-height: 1.45; letter-spacing: -0.02em">회사라고 부르긴 하지만, 사실 개발자들 모임에 더 가까워요.</p>
@@ -103,11 +108,11 @@ a:hover>.chev{transform:translateX(5px)}
 </section>
 
 <section id="projects" class="panel" style="background: #1C1C1C; color: #FFFFFF; justify-content: center">
-<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 72px 40px">
+<div class="wrap" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 72px 40px">
 <h2 class="rv" style="margin: 0; font-size: clamp(40px, 5.2vw, 76px); font-weight: 900; line-height: 1.1; letter-spacing: -0.04em">지금 만들고 있는 것</h2>
 <div class="rv" style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
 <figure style="flex: 3 1 520px; min-width: 0; margin: 0">
-<div style="position: relative; height: min(54vh, 540px); min-height: 320px; background: #3E424A; border: 1px solid #3A3A3A; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div class="shotbox" style="position: relative; height: min(54vh, 540px); min-height: 320px; background: #3E424A; border: 1px solid #3A3A3A; overflow: hidden; display: flex; align-items: center; justify-content: center">
 <img class="shot" src="assets/character-render.png" alt="Ncode의 3D 캐릭터 생성 AI로 만든 고양이 귀 캐릭터, 텍스처 없는 클레이 렌더" style="height: 100%; width: auto; aspect-ratio: 1 / 1; object-fit: contain">
 <svg viewBox="0 0 10 14" aria-hidden="true" style="position: absolute; right: 28px; bottom: 28px; width: 20px; height: 28px"><polygon points="0,0 4,0 10,7 4,14 0,14 6,7" fill="#FFFFFF"></polygon></svg>
 </div>
@@ -123,7 +128,7 @@ a:hover>.chev{transform:translateX(5px)}
 </section>
 
 <section id="more" class="panel" style="background: #FFFFFF; justify-content: center">
-<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 96px 40px">
+<div class="wrap" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 96px 40px">
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
 <h2 style="margin: 0; font-size: clamp(40px, 5.2vw, 76px); font-weight: 900; line-height: 1.1; letter-spacing: -0.04em">그 밖에 하는 것</h2>
 <p style="margin: 0; color: #555555">여러 프로젝트를 함께 진행하고 있어요. 정리되는 대로 채울게요.</p>
@@ -144,7 +149,7 @@ a:hover>.chev{transform:translateX(5px)}
 </section>
 
 <section id="members" class="panel" style="background: #1C1C1C; color: #FFFFFF; justify-content: center">
-<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 96px 40px">
+<div class="wrap" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 96px 40px">
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
 <h2 style="margin: 0; font-size: clamp(40px, 5.2vw, 76px); font-weight: 900; line-height: 1.1; letter-spacing: -0.04em">함께하는 사람들</h2>
 <p style="margin: 0; color: #BDBDBD">Ncode를 꾸려 가는 멤버예요.</p>
@@ -169,18 +174,18 @@ a:hover>.chev{transform:translateX(5px)}
 </section>
 
 <section id="contact" class="panel" style="background: #FFFFFF; color: #1C1C1C">
-<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; flex: 1; padding: 96px 40px; display: flex; flex-direction: column; justify-content: center">
+<div class="wrap" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; flex: 1; padding: 96px 40px; display: flex; flex-direction: column; justify-content: center">
 <h2 class="rv" style="margin: 0; max-width: 12em; font-size: clamp(44px, 6.4vw, 96px); font-weight: 900; line-height: 1.1; letter-spacing: -0.04em">같이 만들고 싶은 게 있다면</h2>
 <div class="rv" style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <p style="margin: 0; max-width: 30em; color: #555555; font-size: 18px">협업이든 합류든, 궁금한 게 있으면 편하게 연락 주세요.</p>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
 <p style="margin: 0; font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px">[이메일 주소]</p>
-<a class="btn-dark" href="https://github.com/OSS-Ncode" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 12px 20px; border: 1.5px solid #1C1C1C; font-size: 16px; font-weight: 800">GitHub · github.com/OSS-Ncode<svg viewBox="0 0 10 14" aria-hidden="true" style="width: 8px; height: 11px; flex: none"><polygon points="0,0 4,0 10,7 4,14 0,14 6,7" fill="currentColor"></polygon></svg></a>
+<a class="btn-dark gh-btn" href="https://github.com/OSS-Ncode" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 12px 20px; border: 1.5px solid #1C1C1C; font-size: 16px; font-weight: 800">GitHub · github.com/OSS-Ncode<svg viewBox="0 0 10 14" aria-hidden="true" style="width: 8px; height: 11px; flex: none"><polygon points="0,0 4,0 10,7 4,14 0,14 6,7" fill="currentColor"></polygon></svg></a>
 </div>
 </div>
 </div>
 <footer style="background: #1C1C1C; color: #FFFFFF">
-<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div class="wrap" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <span style="display: flex; align-items: center; gap: 10px; font-weight: 800"><img src="assets/logo.png" alt="" style="width: 28px; height: 20px">Ncode</span>
 <span style="display: flex; align-items: center; gap: 24px; font-size: 14px; color: #A8A8A8"><a class="nav-link" href="https://github.com/OSS-Ncode" target="_blank" rel="noopener" style="color: #FFFFFF; font-weight: 700">GitHub</a>© 2026 Ncode</span>
 </div>
