@@ -50,6 +50,41 @@ a:hover>.chev{transform:translateX(5px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mark,.line>span,.fade,.ticker,.rv,.shot{animation:none}}
 
 .ph-email{display:none!important}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1C1C1C;z-index:100;pointer-events:none}@media (max-width:760px){.hero-mark img{max-height:min(18vh,140px)!important;max-width:40vw!important}#members article{min-height:0!important;gap:24px!important}#members article p:empty{display:none}}
+
+/* phone tuning */
+@media (max-width:768px){
+html{scroll-snap-type:none!important}
+.panel{min-height:0!important;scroll-snap-align:none!important}
+.top{padding-bottom:12px!important}
+#top{padding:32px 0 44px!important;gap:28px!important}
+#top h1{font-size:clamp(28px,8.2vw,38px)!important}
+#top p.fade{margin-top:20px!important;font-size:16px!important}
+#top div.fade{margin-top:28px!important;gap:20px!important}
+#top .btn-w{min-height:48px!important;padding:0 20px!important;font-size:15px}
+.panel>div[aria-hidden]{padding:12px 0!important;font-size:16px!important}
+.ticker>span{gap:24px!important;padding-right:24px!important}
+.ticker svg{width:10px!important;height:14px!important}
+.panel[id]>.wrap{padding-top:48px!important;padding-bottom:48px!important}
+.panel h2{font-size:clamp(28px,8.4vw,36px)!important;line-height:1.15!important}
+#about .wrap{gap:20px!important}
+#about .wrap>div p:first-child{font-size:19px!important}
+#about .wrap>div>div{margin-top:36px!important}
+#about .wrap>div>div>div{padding:20px 0!important}
+#about .wrap>div>div>div>p:first-child{font-size:18px!important}
+#projects .wrap>div.rv{margin-top:28px!important;gap:24px!important}
+#projects .wrap>div.rv>div{padding-bottom:0!important}
+#projects h3{font-size:clamp(24px,7vw,30px)!important;margin-top:16px!important}
+#more .wrap>div:last-child,#members .wrap>div:last-child{margin-top:28px!important}
+#more .wrap>div:last-child>div.rv{gap:6px 0!important;padding:22px 0!important}
+#more .wrap>div:last-child>div.rv>p{flex:1 1 100%!important}
+#more .wrap>div:last-child>div.rv>p:first-child{font-size:21px!important}
+#more .wrap>div:last-child>div.rv>p:last-child{flex:0 0 auto!important;order:-1;padding:1px 8px;border:1.5px solid #1C1C1C;font-size:12px!important}
+#members p[style*="72px"]{font-size:36px!important}
+#contact .wrap{flex:none!important}
+#contact div.rv{margin-top:24px!important;gap:20px!important}
+#contact div.rv>p{font-size:16px!important}
+.foot{flex-direction:column;align-items:flex-start!important;gap:8px!important;padding-top:20px!important}
+}
 </style>
 </head>
 <body>
